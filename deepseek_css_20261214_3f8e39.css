@@ -1,0 +1,378 @@
+/* ========== REINITIALISATION ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    color: #333333;
+    line-height: 1.4;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* ========== CONTENEUR PRINCIPAL ========== */
+.cv-container {
+    width: 100%;
+    max-width: 850px;
+    background-color: #ffffff;
+    padding: 40px;
+    border: 1px solid #e0e0e0;
+    position: relative;
+}
+
+/* ========== SELECTEUR DE LANGUE ========== */
+.lang-switcher {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    display: flex;
+    gap: 5px;
+}
+
+.lang-btn {
+    background-color: #ffffff;
+    border: 1px solid #7a9bb0;
+    color: #333333;
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.lang-btn.active,
+.lang-btn:hover {
+    background-color: #7a9bb0;
+    color: #ffffff;
+}
+
+/* ========== EN-TETE ========== */
+.cv-header {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    margin-top: 20px;
+}
+
+.photo-profil {
+    flex-shrink: 0;
+    width: 140px;
+    height: 160px;
+    border: 1px solid #cccccc;
+    overflow: hidden;
+}
+
+.photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.header-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.nom {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 5px;
+}
+
+.titre {
+    font-size: 1.1rem;
+    color: #666666;
+    margin-bottom: 10px;
+}
+
+.description {
+    font-size: 0.9rem;
+    color: #444444;
+    margin-bottom: 15px;
+    max-width: 95%;
+}
+
+/* ========== COORDONNEES ========== */
+.coord {
+    font-style: normal;
+}
+
+.coord-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.coord-list li {
+    display: flex;
+    font-size: 0.85rem;
+}
+
+.coord-label {
+    width: 110px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #555555;
+    font-weight: 600;
+}
+
+.coord-value {
+    color: #222222;
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.coord-link {
+    text-decoration: none;
+    color: #222222;
+    cursor: pointer;
+}
+
+.coord-link:hover {
+    color: #0066cc;
+    text-decoration: underline;
+}
+
+/* ========== CARTE DE LOCALISATION ========== */
+.map-container {
+    display: none;
+    margin-top: 10px;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #cccccc;
+}
+
+.map-container iframe {
+    display: block;
+    border: none;
+}
+
+/* ========== SECTIONS ========== */
+.section {
+    margin-bottom: 30px;
+}
+
+.section-titre {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 20px;
+}
+
+/* ========== TIMELINE ========== */
+.timeline {
+    display: flex;
+    flex-direction: column;
+}
+
+.timeline-item {
+    display: flex;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Ligne verticale derriere les marqueurs */
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: 125px;
+    top: 0;
+    bottom: -20px;
+    width: 2px;
+    background-color: #a0b8c6;
+    z-index: 1;
+}
+
+/* Pas de ligne apres le dernier element */
+.timeline-item:last-child::before {
+    display: none;
+}
+
+.timeline-date {
+    width: 110px;
+    font-size: 0.85rem;
+    color: #777777;
+    text-align: right;
+    padding-right: 20px;
+    padding-top: 2px;
+    flex-shrink: 0;
+}
+
+.timeline-marker {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 3px solid #7a9bb0;
+    margin-top: 3px;
+    z-index: 2;
+    flex-shrink: 0;
+}
+
+.timeline-content {
+    flex: 1;
+    padding-left: 20px;
+    padding-bottom: 5px;
+}
+
+.timeline-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 2px;
+}
+
+.timeline-subtitle {
+    font-size: 0.9rem;
+    color: #555555;
+    margin-bottom: 5px;
+    font-style: italic;
+}
+
+.timeline-list {
+    list-style-type: disc;
+    padding-left: 16px;
+    color: #666666;
+    font-size: 0.85rem;
+}
+
+.timeline-list li {
+    margin-bottom: 2px;
+}
+
+/* ========== COMPETENCES ========== */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.skills-column {
+    flex: 1;
+    min-width: 200px;
+}
+
+.skills-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #444444;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.skills-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.skills-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.skill-name {
+    font-size: 0.85rem;
+    color: #333333;
+}
+
+.skill-bar-container {
+    width: 100%;
+    height: 8px;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.skill-bar {
+    height: 100%;
+    background-color: #6b94aa;
+    border-radius: 4px;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.hobbies-list {
+    list-style-type: disc;
+    padding-left: 16px;
+    color: #555555;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 650px) {
+    .lang-switcher {
+        position: relative;
+        top: 0;
+        right: 0;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .cv-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .coord-list li {
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        margin-bottom: 8px;
+    }
+
+    .coord-label {
+        width: auto;
+        justify-content: center;
+    }
+
+    .timeline-item {
+        flex-direction: column;
+        padding-left: 20px;
+    }
+
+    .timeline-item::before {
+        left: 6px;
+    }
+
+    .timeline-date {
+        width: 100%;
+        text-align: left;
+        padding-right: 0;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    .timeline-marker {
+        position: absolute;
+        left: 0;
+        top: 5px;
+    }
+
+    .timeline-content {
+        padding-left: 0;
+    }
+
+    .skills-container {
+        flex-direction: column;
+    }
+}

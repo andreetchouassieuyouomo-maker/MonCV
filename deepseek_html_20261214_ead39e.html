@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV – Tchouassieu Youomo Andree</title>
+    
+    <!-- ========== CSS INTÉGRÉ ========== -->
+    <style>
+        /* ========== RÉINITIALISATION ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            color: #333333;
+            line-height: 1.4;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ========== CONTENEUR PRINCIPAL ========== */
+        .cv-container {
+            width: 100%;
+            max-width: 850px;
+            background-color: #ffffff;
+            padding: 40px;
+            border: 1px solid #e0e0e0;
+            position: relative;
+        }
+
+        /* ========== SÉLECTEUR DE LANGUE ========== */
+        .lang-switcher {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .lang-btn {
+            background-color: #ffffff;
+            border: 1px solid #7a9bb0;
+            color: #333;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .lang-btn.active, .lang-btn:hover {
+            background-color: #7a9bb0;
+            color: #ffffff;
+        }
+
+        /* ========== EN-TÊTE ========== */
+        .cv-header {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+
+        .photo-profil {
+            flex-shrink: 0;
+            width: 140px;
+            height: 160px;
+            border: 1px solid #ccc;
+            overflow: hidden;
+        }
+
+        .photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .header-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nom {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 5px;
+        }
+
+        .titre {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            font-size: 0.9rem;
+            color: #444;
+            margin-bottom: 15px;
+            max-width: 95%;
+        }
+
+        /* ========== COORDONNÉES ========== */
+        .coord {
+            font-style: normal;
+        }
+
+        .coord-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .coord-list li {
+            display: flex;
+            font-size: 0.85rem;
+        }
+
+        .coord-label {
+            width: 110px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .coord-value {
+            color: #222;
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .coord-link {
+            text-decoration: none;
+            color: #222;
+            cursor: pointer;
+        }
+
+        .coord-link:hover {
+            color: #0066cc;
+            text-decoration: underline;
+        }
+
+        /* ========== CARTE INTÉGRÉE ========== */
+        .map-container {
+            display: none;
+            margin-top: 10px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #ccc;
+        }
+
+        /* ========== SECTIONS ========== */
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-titre {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 20px;
+        }
+
+        /* ========== TIMELINE ========== */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 125px;
+            top: 0;
+            bottom: -20px;
+            width: 2px;
+            background-color: #a0b8c6;
+            z-index: 1;
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-date {
+            width: 110px;
+            font-size: 0.85rem;
+            color: #777;
+            text-align: right;
+            padding-right: 20px;
+            padding-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .timeline-marker {
+            position: relative;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: #fff;
+            border: 3px solid #7a9bb0;
+            margin-top: 3px;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding-left: 20px;
+            padding-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 2px;
+        }
+
+        .timeline-subtitle {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 5px;
+            font-style: italic;
+        }
+
+        .timeline-list {
+            list-style-type: disc;
+            padding-left: 16px;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .timeline-list li {
+            margin-bottom: 2px;
+        }
+
+        /* ========== COMPÉTENCES ========== */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .skills-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .skills-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .skills-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .skills-list li {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .skill-name {
+            font-size: 0.85rem;
+            color: #333;
+        }
+
+        .skill-bar-container {
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-bar {
+            height: 100%;
+            background-color: #6b94aa;
+            border-radius: 4px;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .hobbies-list {
+            list-style-type: disc;
+            padding-left: 16px;
+            color: #555;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 650px) {
+            .lang-switcher {
+                position: relative;
+                top: 0;
+                right: 0;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+
+            .cv-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .coord-list li {
+                flex-direction: column;
+                align-items: center;
+                gap: 2px;
+                margin-bottom: 8px;
+            }
+
+            .coord-label {
+                width: auto;
+                justify-content: center;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                padding-left: 20px;
+            }
+
+            .timeline-item::before {
+                left: 6px;
+            }
+
+            .timeline-date {
+                width: 100%;
+                text-align: left;
+                padding-right: 0;
+                margin-bottom: 5px;
+                font-weight: bold;
+            }
+
+            .timeline-marker {
+                position: absolute;
+                left: 0;
+                top: 5px;
+            }
+
+            .timeline-content {
+                padding-left: 0;
+            }
+
+            .skills-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+
+        <!-- ========== BARRE DE LANGUES ========== -->
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="changeLanguage('fr', event)">FR</button>
+            <button class="lang-btn" onclick="changeLanguage('en', event)">EN</button>
+            <button class="lang-btn" onclick="changeLanguage('nl', event)">NL</button>
+        </div>
+
+        <!-- ========== EN-TÊTE ========== -->
+        <header class="cv-header">
+            <div class="photo-profil">
+                <!-- Intégration de votre photo : le fichier doit s'appeler exactement photo.png et être dans le même dossier -->
+                <img src="photo.png" alt="Photo de Tchouassieu Youomo Andree" class="photo-img">
+            </div>
+
+            <div class="header-info">
+                <h1 class="nom" data-fr="Tchouassieu Youomo Andree" data-en="Tchouassieu Youomo Andree" data-nl="Tchouassieu Youomo Andree">Tchouassieu Youomo Andree</h1>
+                <p class="titre" data-fr="Étudiante en automatisation" data-en="Automation Student" data-nl="Student Automatisering">Étudiante en automatisation</p>
+                
+                <p class="description" 
+                   data-fr="Passionnée par la programmation et l'art oratoire, je recherche un stage en automatisation pour l'été 2027 afin de mettre mes compétences techniques et ma capacité de communication au service de projets innovants." 
+                   data-en="Passionate about programming and public speaking, I am looking for an automation internship for the summer of 2027 to apply my technical skills and communication abilities to innovative projects." 
+                   data-nl="Gepassioneerd door programmeren en spreken in het openbaar, ben ik op zoek naar een stage in automatisering voor de zomer van 2027 om mijn technische vaardigheden en communicatievaardigheden in te zetten voor innovatieve projecten.">
+                    Passionnée par la programmation et l'art oratoire, je recherche un stage en automatisation pour l'été 2027 afin de mettre mes compétences techniques et ma capacité de communication au service de projets innovants.
+                </p>
+
+                <address class="coord">
+                    <ul class="coord-list">
+                        <li>
+                            <span class="coord-label">
+                                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                <span data-fr="Naissance" data-en="Birthday" data-nl="Geboortedatum">Naissance</span>
+                            </span>
+                            <span class="coord-value" data-fr="Disponible sur demande" data-en="Available upon request" data-nl="Beschikbaar op aanvraag">Disponible sur demande</span>
+                        </li>
+                        <!-- Localisation cliquable -->
+                        <li class="coord-location">
+                            <span class="coord-label">
+                                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                <span data-fr="Adresse" data-en="Address" data-nl="Adres">Adresse</span>
+                            </span>
+                            <a href="#" class="coord-value coord-link" onclick="toggleMap(event)" data-fr="Charleroi, Belgique" data-en="Charleroi, Belgium" data-nl="Charleroi, België">Charleroi, Belgique</a>
+                            
+                            <!-- Carte intégrée cachée par défaut -->
+                            <div id="map-container" class="map-container">
+                                <iframe 
+                                    width="100%" 
+                                    height="200" 
+                                    frameborder="0" 
+                                    scrolling="no" 
+                                    marginheight="0" 
+                                    marginwidth="0" 
+                                    src="https://www.openstreetmap.org/export/embed.html?bbox=4.411%2C50.386%2C4.487%2C50.433&amp;layer=mapnik&amp;marker=50.410%2C4.449" 
+                                    style="border: 1px solid #ccc">
+                                </iframe>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="coord-label">
+                                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                <span data-fr="Téléphone" data-en="Phone" data-nl="Telefoon">Téléphone</span>
+                            </span>
+                            <a href="tel:+32465456515" class="coord-value coord-link">+32 465 45 65 15</a>
+                        </li>
+                        <li>
+                            <span class="coord-label">
+                                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                <span data-fr="Email" data-en="Email" data-nl="E-mail">Email</span>
+                            </span>
+                            <a href="mailto:andreetchouassieuyouomo@gmail.com" class="coord-value coord-link">andreetchouassieuyouomo@gmail.com</a>
+                        </li>
+                    </ul>
+                </address>
+            </div>
+        </header>
+
+        <!-- ========== EXPÉRIENCES ========== -->
+        <section class="section">
+            <h2 class="section-titre" data-fr="Expériences professionnelles" data-en="Professional Experience" data-nl="Professionele Ervaring">Expériences professionnelles</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date" data-fr="En cours" data-en="Ongoing" data-nl="Lopend">En cours</div>
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title" data-fr="Cours particuliers" data-en="Private Tutoring" data-nl="Bijles">Cours particuliers</h3>
+                        <p class="timeline-subtitle" data-fr="Enseignement de la mécanique et de la programmation" data-en="Teaching mechanics and programming" data-nl="Onderwijs in mechanica en programmeren">Enseignement de la mécanique et de la programmation</p>
+                        <ul class="timeline-list">
+                            <li data-fr="Développement d'une pédagogie claire pour expliquer des concepts complexes." data-en="Developed clear teaching methods to explain complex concepts." data-nl="Ontwikkeling van een duidelijke pedagogiek om complexe concepten uit te leggen.">Développement d'une pédagogie claire pour expliquer des concepts complexes.</li>
+                            <li data-fr="Adaptation aux niveaux variés des élèves." data-en="Adapted to varying student levels." data-nl="Aanpassing aan de verschillende niveaus van de leerlingen.">Adaptation aux niveaux variés des élèves.</li>
+                            <li data-fr="Lien direct avec la transmission de logiques d'automatisation." data-en="Direct link to teaching automation logic." data-nl="Directe link met het overbrengen van automatiseringslogica.">Lien direct avec la transmission de logiques d'automatisation.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2025 - 2026</div>
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title" data-fr="Conférences sur l'excellence académique" data-en="Conferences on Academic Excellence" data-nl="Conferenties over Academische Excellentie">Conférences sur l'excellence académique</h3>
+                        <p class="timeline-subtitle" data-fr="Participante active" data-en="Active participant" data-nl="Actieve deelneemster">Participante active</p>
+                        <ul class="timeline-list">
+                            <li data-fr="Renforcement de la capacité à présenter des idées techniques." data-en="Strengthened ability to present technical ideas." data-nl="Versterking van het vermogen om technische ideeën te presenteren.">Renforcement de la capacité à présenter des idées techniques.</li>
+                            <li data-fr="Développement de l'art oratoire appliqué à la communication de projets." data-en="Developed public speaking applied to project communication." data-nl="Ontwikkeling van spreken in het openbaar toegepast op projectcommunicatie.">Développement de l'art oratoire appliqué à la communication de projets.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== FORMATION ========== -->
+        <section class="section">
+            <h2 class="section-titre" data-fr="Formation" data-en="Education" data-nl="Opleiding">Formation</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2026 - 2027</div>
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title" data-fr="EPHEC campus Galileo" data-en="EPHEC Galileo Campus" data-nl="EPHEC Campus Galileo">EPHEC campus Galileo</h3>
+                        <p class="timeline-subtitle" data-fr="Bachelier 1 en automatisation" data-en="Bachelor 1 in Automation" data-nl="Bachelor 1 in Automatisering">Bachelier 1 en automatisation</p>
+                        <ul class="timeline-list">
+                            <li data-fr="Programmation, électronique et logique industrielle." data-en="Programming, electronics, and industrial logic." data-nl="Programmeren, elektronica en industriële logica.">Programmation, électronique et logique industrielle.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2025 - 2026</div>
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title" data-fr="Licence 1 en physique fondamentale" data-en="Bachelor 1 in Fundamental Physics" data-nl="Bachelor 1 in Fundamentele Fysica">Licence 1 en physique fondamentale</h3>
+                        <p class="timeline-subtitle" data-fr="Université" data-en="University" data-nl="Universiteit">Université</p>
+                        <ul class="timeline-list">
+                            <li data-fr="Acquisition de bases scientifiques solides." data-en="Acquisition of solid scientific foundations." data-nl="Verwerving van een solide wetenschappelijke basis.">Acquisition de bases scientifiques solides.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2024 - 2025</div>
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title" data-fr="CESS" data-en="CESS (High School Diploma)" data-nl="CESS (Middelbare Diploma)">CESS</h3>
+                        <p class="timeline-subtitle" data-fr="Certificat d'enseignement secondaire supérieur" data-en="Certificate of Higher Secondary Education" data-nl="Certificaat van Hoger Secundair Onderwijs">Certificat d'enseignement secondaire supérieur</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== COMPÉTENCES ========== -->
+        <section class="section">
+            <h2 class="section-titre" data-fr="Compétences et centres d'intérêt" data-en="Skills and Interests" data-nl="Vaardigheden en interesses">Compétences et centres d'intérêt</h2>
+            
+            <div class="skills-container">
+                <div class="skills-column">
+                    <h3 class="skills-title" data-fr="Langues" data-en="Languages" data-nl="Talen">Langues</h3>
+                    <ul class="skills-list">
+                        <li>
+                            <span class="skill-name" data-fr="Français" data-en="French" data-nl="Frans">Français</span>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar" style="width: 100%;"></div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="skill-name" data-fr="Anglais (B1)" data-en="English (B1)" data-nl="Engels (B1)">Anglais (B1)</span>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar" style="width: 60%;"></div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="skill-name" data-fr="Néerlandais (Notions)" data-en="Dutch (Basic)" data-nl="Nederlands (Basis)">Néerlandais (Notions)</span>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar" style="width: 30%;"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="skills-column">
+                    <h3 class="skills-title" data-fr="Informatique" data-en="IT Skills" data-nl="IT-vaardigheden">Informatique</h3>
+                    <ul class="skills-list">
+                        <li>
+                            <span class="skill-name">Microsoft Word</span>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar" style="width: 80%;"></div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="skill-name">Microsoft Excel</span>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar" style="width: 70%;"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="skills-column">
+                    <h3 class="skills-title" data-fr="Loisirs" data-en="Hobbies" data-nl="Hobby's">Loisirs</h3>
+                    <ul class="hobbies-list">
+                        <li data-fr="Lecture (romans, ouvrages scientifiques)" data-en="Reading (novels, scientific books)" data-nl="Lezen (romans, wetenschappelijke boeken)">Lecture (romans, ouvrages scientifiques)</li>
+                        <li data-fr="Podcasts (technologie, culture générale)" data-en="Podcasts (technology, general knowledge)" data-nl="Podcasts (technologie, algemene kennis)">Podcasts (technologie, culture générale)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div><!-- fin .cv-container -->
+
+    <!-- ========== SCRIPT POUR LA TRADUCTION ET LA CARTE ========== -->
+    <script>
+        // --- 1. Fonction de traduction ---
+        function changeLanguage(lang, event) {
+            // Mise à jour de la classe active sur les boutons
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Récupération de tous les éléments avec l'attribut data-[lang]
+            const elements = document.querySelectorAll(`[data-${lang}]`);
+            
+            elements.forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`);
+            });
+        }
+
+        // --- 2. Fonction pour la carte ---
+        function toggleMap(event) {
+            event.preventDefault(); // Empêche le lien de remonter en haut de page
+            const map = document.getElementById('map-container');
+            if (map.style.display === 'block') {
+                map.style.display = 'none';
+            } else {
+                map.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
